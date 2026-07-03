@@ -68,52 +68,22 @@ function createTodoList(todos) {
 function addNewTodo(e) {
   e.preventDefault();
 
-  if (!userInput.value) {
-    let result = `<div class="toast-alert">
-      <h2 class="toast-header">Your Input is Empty!</h2>
-      <p class="toast-desc">please write a task...</p>
-    </div>`;
-
-    document.body.insertAdjacentHTML("beforeend", result);
-
-    setTimeout(() => {
-      const toast = document.querySelector(".toast-alert");
-
-      if (toast) {
-        toast.classList.add("toast-hidden");
-
-        toast.addEventListener("transitionend", () => {
-          toast.remove();
-        });
-      }
-    }, 2000);
-
-    userInput.focus();
+  const todoTitle = userInput.value;
+  if (!todoTitle) {
+    const title = "Your Input is Empty!";
+    const message = "please write a task...";
+    showToast(title, message);
 
     return;
   }
 
-  if (todos.find((todo) => todo.title === userInput.value)) {
-    let result = `<div class="toast-alert">
-      <h2 class="toast-header">This is a Repeated Task</h2>
-      <p class="toast-desc">please write another task...</p>
-    </div>`;
-
-    document.body.insertAdjacentHTML("beforeend", result);
-
-    setTimeout(() => {
-      const toast = document.querySelector(".toast-alert");
-
-      if (toast) {
-        toast.classList.add("toast-hidden");
-
-        toast.addEventListener("transitionend", () => {
-          toast.remove();
-        });
-      }
-    }, 2000);
-
-    userInput.focus();
+  const isDuplicated = todos.find(
+    (todo) => todo.title.toLowerCase() === userInput.value.trim().toLowerCase(),
+  );
+  if (isDuplicated) {
+    const title = "This is a Repeated Task";
+    const message = "please write another task...";
+    showToast(title, message);
 
     return;
   }
@@ -128,6 +98,7 @@ function addNewTodo(e) {
   saveToLocalStorage(todos);
 
   filterTodos();
+  userInput.focus()
 }
 
 function filterTodos() {
@@ -199,4 +170,27 @@ function modalSubmitFormEvent(e) {
   saveToLocalStorage(todos);
   filterTodos();
   addHiddenClassToModal();
+}
+
+function showToast(title, message) {
+  let result = `<div class="toast-alert">
+      <h2 class="toast-header">${title}</h2>
+      <p class="toast-desc">${message}</p>
+    </div>`;
+
+  document.body.insertAdjacentHTML("beforeend", result);
+
+  setTimeout(() => {
+    const toast = document.querySelector(".toast-alert");
+
+    if (toast) {
+      toast.classList.add("toast-hidden");
+
+      toast.addEventListener("transitionend", () => {
+        toast.remove();
+      });
+    }
+  }, 2000);
+
+  userInput.focus();
 }

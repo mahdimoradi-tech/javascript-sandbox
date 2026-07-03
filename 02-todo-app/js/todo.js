@@ -12,6 +12,8 @@ const closeModalBtn = document.querySelector(".modal__close");
 const modalSubmitForm = document.querySelector(".modal__content");
 const modalUserInput = document.querySelector(".edit-input");
 const backdrop = document.querySelector(".backdrop");
+// const todoContainer = document.querySelector(".todo-container")
+const clearAllBtn = document.querySelector(".clear-all");
 
 //Events:
 submitForm.addEventListener("submit", addNewTodo);
@@ -24,10 +26,12 @@ filterBtn.addEventListener("change", (e) => {
 document.addEventListener("DOMContentLoaded", () => {
   todos = loadFormLocalStorage();
   filterTodos();
+  toggleClearAllVisibility();
 });
 
 modalSubmitForm.addEventListener("submit", modalSubmitFormEvent);
 backdrop.addEventListener("click", addHiddenClassToModal);
+clearAllBtn.addEventListener("click", clearAllTodos);
 
 //Functions:
 function createTodoList(todos) {
@@ -94,11 +98,12 @@ function addNewTodo(e) {
     createdAt: new Date().toISOString(),
     isCompleted: false,
   };
-  todos.push(newTodo);
+  todos = [newTodo, ...todos];
   saveToLocalStorage(todos);
 
   filterTodos();
-  userInput.focus()
+  userInput.focus();
+  toggleClearAllVisibility();
 }
 
 function filterTodos() {
@@ -127,6 +132,7 @@ function removeTodo(e) {
   todos = todos.filter((todo) => todo.id !== todoId);
   saveToLocalStorage(todos);
   filterTodos();
+  toggleClearAllVisibility();
 }
 
 function todoEditBtn(e) {
@@ -193,4 +199,21 @@ function showToast(title, message) {
   }, 2000);
 
   userInput.focus();
+}
+
+function clearAllTodos() {
+  todos = [];
+
+  saveToLocalStorage(todos);
+  filterTodos();
+
+  toggleClearAllVisibility();
+}
+
+function toggleClearAllVisibility() {
+  if (todos.length > 0) {
+    clearAllBtn.classList.remove("hidden");
+  } else {
+    clearAllBtn.classList.add("hidden");
+  }
 }

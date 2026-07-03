@@ -93,6 +93,31 @@ function addNewTodo(e) {
     return;
   }
 
+  if (todos.find((todo) => todo.title === userInput.value)) {
+    let result = `<div class="toast-alert">
+      <h2 class="toast-header">This is a Repeated Task</h2>
+      <p class="toast-desc">please write another task...</p>
+    </div>`;
+
+    document.body.insertAdjacentHTML("beforeend", result);
+
+    setTimeout(() => {
+      const toast = document.querySelector(".toast-alert");
+
+      if (toast) {
+        toast.classList.add("toast-hidden");
+
+        toast.addEventListener("transitionend", () => {
+          toast.remove();
+        });
+      }
+    }, 2000);
+
+    userInput.focus();
+
+    return;
+  }
+
   const newTodo = {
     id: Date.now(),
     title: userInput.value.trim(),

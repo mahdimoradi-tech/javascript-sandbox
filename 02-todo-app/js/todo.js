@@ -35,10 +35,10 @@ function createTodoList(todos) {
   todos.forEach((todo) => {
     result += `<li class="todo">
           <p class="todo__title ${todo.isCompleted && "completed"}" >${
-      todo.title
-    }</p>
+            todo.title
+          }</p>
           <span class="todo__createdAt">${new Date(
-            todo.createdAt
+            todo.createdAt,
           ).toLocaleDateString("fa-IR")}</span>
           <button class="todo__check" data-todo-id=${
             todo.id
@@ -68,7 +68,30 @@ function createTodoList(todos) {
 function addNewTodo(e) {
   e.preventDefault();
 
-  if (!userInput.value) return;
+  if (!userInput.value) {
+    let result = `<div class="toast-alert">
+      <h2 class="toast-header">Your Input is Empty!</h2>
+      <p class="toast-desc">please write a task...</p>
+    </div>`;
+
+    document.body.insertAdjacentHTML("beforeend", result);
+
+    setTimeout(() => {
+      const toast = document.querySelector(".toast-alert");
+
+      if (toast) {
+        toast.classList.add("toast-hidden");
+
+        toast.addEventListener("transitionend", () => {
+          toast.remove();
+        });
+      }
+    }, 2000);
+
+    userInput.focus();
+
+    return;
+  }
 
   const newTodo = {
     id: Date.now(),

@@ -12,10 +12,14 @@
     <title>ToDoList App</title>
   </head>
   <body>
+    <!-- header -->
     <header class="header">
       <h1>ToDo list</h1>
     </header>
+
+    <!-- main content -->
     <section class="container">
+      <!-- form -->
       <div class="form-container">
         <form class="todo-form">
           <input type="text" class="todo-input" />
@@ -31,11 +35,15 @@
           </select>
         </div>
       </div>
+
+      <!-- tasks list -->
       <div class="todo-container">
         <ul class="todolist"></ul>
         <button class="clear-all">Clear All</button>
       </div>
     </section>
+
+    <!-- edit modal -->
     <div class="backdrop hidden"></div>
     <div class="modal hidden">
       <header class="modal__header">
@@ -48,23 +56,6 @@
         <button class="modal__save" type="submit">Save</button>
       </form>
     </div>
-    <!-- <div class="modal modal--clear-all ">
-      <header class="modal__header">
-        <h2 class="modal__header--title">This Action Will Delete All of Your Tasks</h2>
-        <i class="fa-solid fa-xmark modal__close"></i>
-      </header>
-      <form class="modal__content">
-        <button class="modal__close">Close</button>
-        <button class="modal__save" type="submit">Yes I'm Sure!</button>
-      </form>
-    </div> -->
-
-
-    <!-- <div class="toast-alert">
-      <h2 class="toast-header">Your Input is Empty!</h2>
-      <p class="toast-desc">please write a task...</p>
-    </div> -->
-
     <script src="./js/todo.js"></script>
   </body>
 </html>

@@ -12,7 +12,7 @@ const closeModalBtn = document.querySelector(".modal__close");
 const modalSubmitForm = document.querySelector(".modal__content");
 const modalUserInput = document.querySelector(".edit-input");
 const backdrop = document.querySelector(".backdrop");
-// const todoContainer = document.querySelector(".todo-container")
+const todoContainer = document.querySelector(".todo-container");
 const clearAllBtn = document.querySelector(".clear-all");
 
 //Events:
@@ -26,6 +26,7 @@ filterBtn.addEventListener("change", (e) => {
 document.addEventListener("DOMContentLoaded", () => {
   todos = loadFormLocalStorage();
   filterTodos();
+  ifTodoListEmpty();
   toggleClearAllVisibility();
 });
 
@@ -104,6 +105,7 @@ function addNewTodo(e) {
   filterTodos();
   userInput.focus();
   toggleClearAllVisibility();
+  ifTodoListEmpty();
 }
 
 function filterTodos() {
@@ -133,6 +135,7 @@ function removeTodo(e) {
   saveToLocalStorage(todos);
   filterTodos();
   toggleClearAllVisibility();
+  ifTodoListEmpty();
 }
 
 function todoEditBtn(e) {
@@ -215,5 +218,23 @@ function toggleClearAllVisibility() {
     clearAllBtn.classList.remove("hidden");
   } else {
     clearAllBtn.classList.add("hidden");
+  }
+}
+
+function ifTodoListEmpty() {
+  const existingEmptyBox = document.querySelector(".empty-box");
+
+  if (todos.length < 1) {
+    if (!existingEmptyBox) {
+      const result = `<div class="empty-box">
+          <i class="fa-solid fa-inbox box-icon"></i>
+          <h3 class="box-title">Your List is Empty!</h3>
+          <p class="box-desc">you can make your list by adding a new task.</p>
+        </div>`;
+
+      todoContainer.insertAdjacentHTML("beforeend", result);
+    }
+  } else {
+    if (existingEmptyBox) existingEmptyBox.remove();
   }
 }

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -12,10 +12,17 @@
     <title>ToDoList App</title>
   </head>
   <body>
+    <!-- header -->
     <header class="header">
       <h1>ToDo list</h1>
+      <button id="theme-toggle" class="theme-toggle">
+        <i class="fa-solid fa-moon moon-icon"></i>
+      </button>
     </header>
+
+    <!-- main content -->
     <section class="container">
+      <!-- form -->
       <div class="form-container">
         <form class="todo-form">
           <input type="text" class="todo-input" />
@@ -31,20 +38,39 @@
           </select>
         </div>
       </div>
+
+      <!-- tasks list -->
       <div class="todo-container">
         <ul class="todolist"></ul>
+        <button class="clear-all">Clear All</button>
       </div>
     </section>
+
     <div class="backdrop hidden"></div>
+    <!-- edit modal -->
     <div class="modal hidden">
       <header class="modal__header">
-        <h2 class="modal__header--title">Edit Your Task</h2>
+        <h2 class="modal__header-title">Edit Your Task</h2>
         <i class="fa-solid fa-xmark modal__close"></i>
       </header>
       <form class="modal__content">
         <input type="text" class="edit-input" />
         <button class="modal__close">Close</button>
         <button class="modal__save" type="submit">Save</button>
+      </form>
+    </div>
+
+    <!-- confirmation modal -->
+    <div class="modal modal--confirmation hidden">
+      <header class="modal__header">
+        <h2 class="modal__header-title">
+          Are you sure you want to delete all tasks?
+        </h2>
+        <i class="fa-solid fa-circle-exclamation warning-icon"></i>
+      </header>
+      <form class="modal__content">
+        <button class="modal__close cancel-confirmation">Cancel</button>
+        <button class="modal__delete">Yes, Delete All</button>
       </form>
     </div>
 

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -15,6 +15,9 @@
     <!-- header -->
     <header class="header">
       <h1>ToDo list</h1>
+      <button id="theme-toggle" class="theme-toggle">
+        <i class="fa-solid fa-moon moon-icon"></i>
+      </button>
     </header>
 
     <!-- main content -->
@@ -58,9 +61,11 @@
     </div>
 
     <!-- confirmation modal -->
-     <div class="modal modal--confirmation hidden">
+    <div class="modal modal--confirmation hidden">
       <header class="modal__header">
-        <h2 class="modal__header-title">Are you sure you want to delete all tasks?</h2>
+        <h2 class="modal__header-title">
+          Are you sure you want to delete all tasks?
+        </h2>
         <i class="fa-solid fa-circle-exclamation warning-icon"></i>
       </header>
       <form class="modal__content">

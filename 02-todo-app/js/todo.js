@@ -17,6 +17,8 @@ const clearAllBtn = document.querySelector(".clear-all");
 const confirmationModal = document.querySelector(".modal--confirmation");
 const deleteAllTodosBtn = document.querySelector(".modal__delete");
 const cancelDeleteAllBtn = document.querySelector(".cancel-confirmation");
+const themeToggleBtn = document.getElementById("theme-toggle");
+const themeIcon = themeToggleBtn.querySelector(".moon-icon");
 
 //Events:
 submitForm.addEventListener("submit", addNewTodo);
@@ -31,6 +33,14 @@ document.addEventListener("DOMContentLoaded", () => {
   filterTodos();
   ifTodoListEmpty();
   toggleClearAllVisibility();
+
+  const savedTheme = localStorage.getItem("theme");
+
+  if(savedTheme === 'dark'){
+    document.body.classList.add("dark-mode");
+    themeIcon.classList.remove("fa-moon");
+    themeIcon.classList.add("fa-sun");
+  }
 });
 
 modalSubmitForm.addEventListener("submit", modalSubmitFormEvent);
@@ -54,6 +64,23 @@ cancelDeleteAllBtn.addEventListener("click", (e) => {
 
   confirmationModal.classList.add("hidden");
   backdrop.classList.add("hidden");
+});
+
+themeToggleBtn.addEventListener("click", () => {
+
+  document.body.classList.toggle("dark-mode");
+
+  if (document.body.classList.contains("dark-mode")) {
+    themeIcon.classList.remove("fa-moon");
+    themeIcon.classList.add("fa-sun");
+
+    localStorage.setItem("theme", "dark");
+  } else {
+    themeIcon.classList.remove("fa-sun");
+    themeIcon.classList.add("fa-moon");
+
+    localStorage.setItem("theme", "light");
+  }
 });
 
 //Functions:

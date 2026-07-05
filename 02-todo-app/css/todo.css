@@ -28,6 +28,15 @@
   --bodyColor: #f6f6f6;
 }
 
+.dark-mode {
+  --mainWhite: #1e293b;
+  --mainBlack: #f8fafc;
+  --bodyColor: #0f172a;
+  --secondayGrey: #334155;
+  --mainGrey: #94a3b8;
+  --primaryColor: #8b5cf6;
+}
+
 html {
   font-size: 62.5%;
 }
@@ -40,6 +49,9 @@ body {
   flex-direction: column;
   align-items: center;
   font-size: 1.6rem;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .header {
@@ -47,6 +59,29 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+  width: 100%;
+  max-width: 36rem;
+}
+
+.theme-toggle {
+  background-color: transparent;
+  font-size: 2.4rem;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 1rem;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-50%) scale(1.1);
+}
+
+.moon-icon {
+  color: var(--primaryColor);
 }
 
 .container {
@@ -81,6 +116,8 @@ body {
 }
 
 .todo-form input {
+  background-color: var(--mainWhite);
+  color: var(--mainBlack);
   font-family: "Vazir";
   flex: 1;
   font-weight: bold;
@@ -95,6 +132,7 @@ body {
 }
 
 .todo-form button {
+  background-color: var(--mainWhite);
   color: var(--primaryColor);
   cursor: pointer;
   transition: all 0.3s ease-in-out;
@@ -160,10 +198,16 @@ select {
   width: 100%;
   padding: 1rem;
   color: var(--primaryColor);
+  background-color: transparent;
+}
+
+select option {
+  background-color: var(--mainWhite);
+  color: var(--mainBlack);
 }
 
 .select {
-  background-color: var(--secondayGrey);
+  background-color: var(--mainWhite);
   cursor: pointer;
   width: 12rem;
   position: relative;
@@ -205,7 +249,7 @@ button > i {
   transform: translate(-50%, -50%);
   max-width: 34rem;
   width: 100%;
-  background: white;
+  background: var(--mainWhite);
   border-radius: 8px;
   z-index: 20;
   transition: var(--mainTransition);
@@ -253,6 +297,8 @@ button > i {
 }
 
 .edit-input {
+  background-color: var(--mainWhite);
+  color: var(--mainBlack);
   border: 1px solid var(--secondayGrey);
   border-radius: 8px;
   grid-column: 1/-1;
@@ -315,7 +361,7 @@ button > i {
   top: 5px;
 }
 
-.clear-all{
+.clear-all {
   padding: 1rem;
   border-radius: 1rem;
   max-width: 12rem;
@@ -325,12 +371,12 @@ button > i {
   align-self: flex-end;
 }
 
-.clear-all:hover{
+.clear-all:hover {
   cursor: pointer;
   background-color: rgba(199, 30, 105);
 }
 
-.empty-box{
+.empty-box {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -339,24 +385,24 @@ button > i {
   color: var(--mainGrey);
 }
 
-.box-icon{
+.box-icon {
   font-size: 2.4rem;
 }
 
-.modal--confirmation .modal__header{
+.modal--confirmation .modal__header {
   align-items: normal;
 }
 
-.modal--confirmation .modal__header-title{
+.modal--confirmation .modal__header-title {
   max-width: 32rem;
 }
 
-.warning-icon{
+.warning-icon {
   font-size: 2rem;
   color: red;
 }
 
-.modal__delete{
+.modal__delete {
   color: red;
   border-radius: 1rem;
   font-weight: bold;
@@ -364,7 +410,7 @@ button > i {
   transition: all ease-in 0.2s;
 }
 
-.modal__delete:hover{
+.modal__delete:hover {
   cursor: pointer;
   background-color: red;
   color: var(--mainWhite);
@@ -388,7 +434,19 @@ button > i {
     max-width: 40rem;
   }
 
-  .box-icon{
-  font-size: 2.8rem;
+  .box-icon {
+    font-size: 2.8rem;
+  }
 }
+
+/* dark mode transition */
+.todo-form,
+.todo-form button,
+.select,
+select,
+.empty-box {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
 }

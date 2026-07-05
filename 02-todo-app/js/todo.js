@@ -14,6 +14,9 @@ const modalUserInput = document.querySelector(".edit-input");
 const backdrop = document.querySelector(".backdrop");
 const todoContainer = document.querySelector(".todo-container");
 const clearAllBtn = document.querySelector(".clear-all");
+const confirmationModal = document.querySelector(".modal--confirmation");
+const deleteAllTodosBtn = document.querySelector(".modal__delete");
+const cancelDeleteAllBtn = document.querySelector(".cancel-confirmation");
 
 //Events:
 submitForm.addEventListener("submit", addNewTodo);
@@ -31,8 +34,27 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 modalSubmitForm.addEventListener("submit", modalSubmitFormEvent);
+closeModalBtn.addEventListener("click", addHiddenClassToModal);
 backdrop.addEventListener("click", addHiddenClassToModal);
-clearAllBtn.addEventListener("click", clearAllTodos);
+clearAllBtn.addEventListener("click", showConfirmationModal);
+deleteAllTodosBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  todos = [];
+
+  saveToLocalStorage(todos);
+  filterTodos();
+  toggleClearAllVisibility();
+  ifTodoListEmpty();
+  confirmationModal.classList.add("hidden");
+  backdrop.classList.add("hidden");
+});
+
+cancelDeleteAllBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+
+  confirmationModal.classList.add("hidden");
+  backdrop.classList.add("hidden");
+});
 
 //Functions:
 function createTodoList(todos) {
@@ -144,9 +166,6 @@ function todoEditBtn(e) {
   modalUserInput.value = todo.title;
   modal.classList.remove("hidden");
   backdrop.classList.remove("hidden");
-
-  // Close modal
-  closeModalBtn.addEventListener("click", addHiddenClassToModal);
 }
 
 function checkTodo(e) {
@@ -168,6 +187,7 @@ function loadFormLocalStorage() {
 
 function addHiddenClassToModal() {
   modal.classList.add("hidden");
+  confirmationModal.classList.add("hidden");
   backdrop.classList.add("hidden");
 }
 
@@ -204,13 +224,9 @@ function showToast(title, message) {
   userInput.focus();
 }
 
-function clearAllTodos() {
-  todos = [];
-
-  saveToLocalStorage(todos);
-  filterTodos();
-
-  toggleClearAllVisibility();
+function showConfirmationModal() {
+  confirmationModal.classList.remove("hidden");
+  backdrop.classList.remove("hidden");
 }
 
 function toggleClearAllVisibility() {

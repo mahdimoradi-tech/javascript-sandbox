@@ -43,11 +43,11 @@
       </div>
     </section>
 
-    <!-- edit modal -->
     <div class="backdrop hidden"></div>
+    <!-- edit modal -->
     <div class="modal hidden">
       <header class="modal__header">
-        <h2 class="modal__header--title">Edit Your Task</h2>
+        <h2 class="modal__header-title">Edit Your Task</h2>
         <i class="fa-solid fa-xmark modal__close"></i>
       </header>
       <form class="modal__content">
@@ -56,6 +56,19 @@
         <button class="modal__save" type="submit">Save</button>
       </form>
     </div>
+
+    <!-- confirmation modal -->
+     <div class="modal modal--confirmation hidden">
+      <header class="modal__header">
+        <h2 class="modal__header-title">Are you sure you want to delete all tasks?</h2>
+        <i class="fa-solid fa-circle-exclamation warning-icon"></i>
+      </header>
+      <form class="modal__content">
+        <button class="modal__close cancel-confirmation">Cancel</button>
+        <button class="modal__delete">Yes, Delete All</button>
+      </form>
+    </div>
+
     <script src="./js/todo.js"></script>
   </body>
 </html>

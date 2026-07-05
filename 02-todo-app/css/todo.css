@@ -343,6 +343,33 @@ button > i {
   font-size: 2.4rem;
 }
 
+.modal--confirmation .modal__header{
+  align-items: normal;
+}
+
+.modal--confirmation .modal__header-title{
+  max-width: 32rem;
+}
+
+.warning-icon{
+  font-size: 2rem;
+  color: red;
+}
+
+.modal__delete{
+  color: red;
+  border-radius: 1rem;
+  font-weight: bold;
+  font-size: 1.6rem;
+  transition: all ease-in 0.2s;
+}
+
+.modal__delete:hover{
+  cursor: pointer;
+  background-color: red;
+  color: var(--mainWhite);
+}
+
 @media (min-width: 640px) {
   .container {
     max-width: 48rem;

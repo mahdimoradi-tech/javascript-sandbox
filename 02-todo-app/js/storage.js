@@ -1,10 +1,27 @@
+import { showToast } from "./view.js";
+
 function saveToLocalStorage(todos) {
-  localStorage.setItem("todos", JSON.stringify(todos));
+  try {
+    localStorage.setItem("todos", JSON.stringify(todos));
+    return true;
+  } catch (error) {
+    console.error("Storage Error:", error);
+    showToast("Storage Error", "Your storage is full or unavailable!");
+    return false;
+  }
 }
 
 function loadFormLocalStorage() {
   const data = localStorage.getItem("todos");
-  return data ? JSON.parse(data) : [];
+
+  if (!data) return [];
+
+  try {
+    return JSON.parse(data);
+  } catch (error) {
+    console.log("Data in Local Storage is corrupted!", error);
+    return [];
+  }
 }
 
 function saveThemeToLocalStorage(theme) {

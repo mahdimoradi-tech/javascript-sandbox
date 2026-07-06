@@ -131,8 +131,15 @@ function addNewTodo(e) {
     createdAt: new Date().toISOString(),
     isCompleted: false,
   };
+
+  const previousTodos = [...todos];
   todos = [newTodo, ...todos];
-  saveToLocalStorage(todos);
+
+  const isSaved = saveToLocalStorage(todos);
+  if (!isSaved) {
+    todos = previousTodos;
+    return;
+  }
 
   filterTodos();
   userInput.focus();

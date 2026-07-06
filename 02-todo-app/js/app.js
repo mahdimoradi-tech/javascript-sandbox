@@ -22,6 +22,7 @@ let filterValue = "all";
 let currentEditTodoId = null;
 
 //Selecting:
+const todoList = document.querySelector(".todolist");
 const submitForm = document.querySelector(".todo-form");
 const userInput = document.querySelector(".todo-input");
 const filterBtn = document.querySelector(".filter-todos");
@@ -36,6 +37,16 @@ const themeToggleBtn = document.getElementById("theme-toggle");
 
 //Events:
 submitForm.addEventListener("submit", addNewTodo);
+
+todoList.addEventListener("click", (e) => {
+  if (e.target.classList.contains("todo__remove")) {
+    removeTodo(e);
+  } else if (e.target.classList.contains("todo__edit")) {
+    todoEditBtn(e);
+  } else if (e.target.classList.contains("todo__check")) {
+    checkTodo(e);
+  }
+});
 
 filterBtn.addEventListener("change", (e) => {
   filterValue = e.target.value;
@@ -91,19 +102,6 @@ themeToggleBtn.addEventListener("click", () => {
 });
 
 //Functions:
-function createTodoList(todos) {
-  todoRenderList(todos);
-
-  const removeBtns = [...document.querySelectorAll(".todo__remove")];
-  removeBtns.forEach((btn) => btn.addEventListener("click", removeTodo));
-
-  const editBtns = [...document.querySelectorAll(".todo__edit")];
-  editBtns.forEach((btn) => btn.addEventListener("click", todoEditBtn));
-
-  const checkBtns = [...document.querySelectorAll(".todo__check")];
-  checkBtns.forEach((btn) => btn.addEventListener("click", checkTodo));
-}
-
 function addNewTodo(e) {
   e.preventDefault();
 
@@ -145,21 +143,21 @@ function addNewTodo(e) {
 function filterTodos() {
   switch (filterValue) {
     case "all": {
-      createTodoList(todos);
+      todoRenderList(todos);
       break;
     }
     case "completed": {
       const completedFilter = todos.filter((todo) => todo.isCompleted);
-      createTodoList(completedFilter);
+      todoRenderList(completedFilter);
       break;
     }
     case "uncompleted": {
       const unCompletedFilter = todos.filter((todo) => !todo.isCompleted);
-      createTodoList(unCompletedFilter);
+      todoRenderList(unCompletedFilter);
       break;
     }
     default:
-      createTodoList(todos);
+      todoRenderList(todos);
   }
 }
 

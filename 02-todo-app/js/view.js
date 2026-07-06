@@ -8,9 +8,8 @@ const todoContainer = document.querySelector(".todo-container");
 const themeIcon = document.querySelector(".moon-icon");
 
 export function todoRenderList(todos) {
-  let result = "";
-  todos.forEach((todo) => {
-    result += `<li class="todo">
+  const result = todos.map((todo) => {
+    return `<li class="todo">
           <p class="todo__title ${todo.isCompleted && "completed"}" >${
             todo.title
           }</p>
@@ -27,7 +26,7 @@ export function todoRenderList(todos) {
             todo.id
           }><i class="far fa-trash-alt"></i></button>
         </li>`;
-  });
+  }).join('')
 
   todoList.innerHTML = result;
   userInput.value = "";

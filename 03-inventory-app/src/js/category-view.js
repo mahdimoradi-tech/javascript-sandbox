@@ -208,7 +208,9 @@ class CategoryView {
 
       editCategoryTitle.value = selectedCategory.title;
       editCategoryDescription.value = selectedCategory.description;
-    }
+    }else if(clickedCategory.classList.contains('remove-category-btn')){
+      this.removeCategory()
+    }else return;
   }
 
   closeEditForm(e) {
@@ -232,6 +234,20 @@ class CategoryView {
     categoriesList.classList.remove("hidden");
 
     this.createCategoriesListInEditModal();
+    this.createCategoriesList()
+    this.createSortByCategoriesList()
+    
+    document.dispatchEvent(new CustomEvent("categoryUpdated"));
+  }
+
+  removeCategory(){
+    Storage.deleteCategory(editCategoryId)
+    this.setApp()
+    this.createCategoriesListInEditModal()
+    this.createCategoriesList()
+    this.createSortByCategoriesList()
+
+    document.dispatchEvent(new CustomEvent("categoryUpdated"));
   }
 }
 

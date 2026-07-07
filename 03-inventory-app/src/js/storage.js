@@ -67,4 +67,14 @@ export default class Storage {
     const filteredProducts = products.filter(product => parseInt(id) !== parseInt(product.id))
     localStorage.setItem("products", JSON.stringify(filteredProducts))
   }
+
+  static deleteCategory(id){
+const categories = this.getCategories()
+    const filteredCategories = categories.filter(category => parseInt(category.id) !== parseInt(id))
+    localStorage.setItem("categories", JSON.stringify(filteredCategories));
+
+    const products = this.getProducts();
+    const filteredProducts = products.filter(product => parseInt(product.category) !== parseInt(id));
+    localStorage.setItem("products", JSON.stringify(filteredProducts));
+  }
 }

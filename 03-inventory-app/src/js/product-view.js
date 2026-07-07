@@ -32,8 +32,12 @@ class ProductView {
     editSelectedProduct.addEventListener("click", (e) =>
       this.updateEditedProduct(e),
     );
-    sortByCategory.addEventListener("change", (e) => this.sortProductsByCategory(e));
-    document.addEventListener('categoryUpdated', () => this.checkIfCategoryAvailable())
+    sortByCategory.addEventListener("change", (e) =>
+      this.sortProductsByCategory(e),
+    );
+    document.addEventListener("categoryUpdated", () =>
+      this.checkIfCategoryAvailable(),
+    );
     this.products = [];
   }
 
@@ -64,7 +68,7 @@ class ProductView {
   }
 
   createProductsList() {
-     this.checkIfCategoryAvailable()
+    this.checkIfCategoryAvailable();
 
     if (this.products.length === 0) {
       productsList.innerHTML = `<div class="flex flex-col items-center justify-center py-10 px-4 text-center">
@@ -246,11 +250,11 @@ class ProductView {
     return false;
   }
 
-  checkIfCategoryAvailable(){
-    if(Storage.getCategories().length === 0) {
-      addNewProductBtn.textContent = "Please create a category first"
-      addNewProductBtn.setAttribute('disabled', true)
-     }else {
+  checkIfCategoryAvailable() {
+    if (Storage.getCategories().length === 0) {
+      addNewProductBtn.textContent = "Please create a category first";
+      addNewProductBtn.setAttribute("disabled", true);
+    } else {
       addNewProductBtn.textContent = "Add New Product";
       addNewProductBtn.removeAttribute("disabled");
     }

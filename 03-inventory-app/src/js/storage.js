@@ -12,7 +12,7 @@ export default class Storage {
   static saveCategory(category) {
     const savedCategories = this.getCategories();
 
-    const existedCategory = savedCategories.find((c) => c.id === category.id);
+    const existedCategory = savedCategories.find((c) => parseInt(c.id) === parseInt(category.id));
     if (existedCategory) {
       // edit
       existedCategory.title = category.title;

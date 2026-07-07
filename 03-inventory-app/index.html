@@ -8,7 +8,6 @@
     <script src="./src/js/app.js" type="module" defer></script>
   </head>
   <body>
-
     <!-- toast -->
     <div
       id="empty-field-toast"
@@ -55,6 +54,7 @@
       <div class="container max-w-screen-sm mx-auto px-2">
         <!-- category form -->
         <section>
+          <!-- form -->
           <div class="mb-6 hidden" id="category-wrapper">
             <h2 class="text-xl text-slate-300 font-bold mb-2">
               Add New Category
@@ -103,12 +103,23 @@
               </div>
             </form>
           </div>
-          <button
-            class="text-slate-600 mb-4 text-lg font-medium"
-            id="toggle-add-category-form"
-          >
-            Add New Category?
-          </button>
+
+          <!-- toggle btns -->
+          <div class="flex items-center justify-between">
+            <button
+              class="text-slate-600 mb-4 text-lg font-medium"
+              id="toggle-add-category-form"
+            >
+              Add New Category?
+            </button>
+
+            <button
+              class="text-slate-600 mb-4 text-lg font-medium"
+              id="toggle-manage-category"
+            >
+              Manage Categories
+            </button>
+          </div>
         </section>
 
         <!-- product form -->
@@ -224,13 +235,15 @@
       </div>
     </div>
 
-    <!-- edit product modal -->
+    <!-- backdrop -->
     <div
       class="hidden fixed top-0 left-0 backdrop-blur-sm min-h-screen w-full z-10 cursor-pointer"
       id="modal-back-drop"
     ></div>
+
+    <!-- edit product modal -->
     <div
-      class="hidden fixed z-20 p-8 w-[70%] max-w-[50rem] bg-slate-800 shadow-[4px_2px_12px_rgba(0,0,0,0.35)] rounded-2xl top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+      class="hidden fixed z-20 p-5 w-[90%] max-w-[50rem] bg-slate-800 shadow-[4px_2px_12px_rgba(0,0,0,0.35)] rounded-2xl top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
       id="modal-edit-form"
     >
       <!-- modal header -->
@@ -289,6 +302,81 @@
           </button>
         </div>
       </form>
+    </div>
+
+    <!-- edit category modal -->
+    <div
+      class="hidden fixed z-20 p-5 w-[90%] max-w-[50rem] bg-slate-800 shadow-[4px_2px_12px_rgba(0,0,0,0.35)] rounded-2xl top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+      id="modal-edit-category"
+    >
+      <!-- modal header -->
+      <div class="flex justify-between items-center mb-2">
+        <h2 class="text-xl text-slate-300 font-bold mb-2">Manage Categories</h2>
+        <button
+          class="flex items-center justify-center w-8 h-8 bg-slate-500 text-slate-300 border-2 rounded-full font-bold shadow-[4px_2px_12px_rgba(0,0,0,0.85)] poiter"
+          id="close-category-modal-btn"
+        >
+          &times
+        </button>
+      </div>
+
+      <!-- modal content -->
+      <div
+        class="bg-slate-700 p-4 rounded-xl flex flex-col gap-y-4"
+        id="categories-list"
+      ></div>
+
+      <!-- modal edit form -->
+      <div
+        class="bg-slate-700 p-4 rounded-xl flex flex-col gap-y-4 hidden"
+        id="edit-category-form"
+      >
+        <h2 class="text-xl text-slate-300 font-bold mb-2">Edit Category</h2>
+        <form class="bg-slate-700 p-4 rounded-xl flex flex-col gap-y-4"چ
+        id="edit-category-submit-form">
+          <div>
+            <label for="category-title" class="block mb-1 text-slate-400"
+              >Title</label
+            >
+            <input
+              type="text"
+              name="category-title"
+              id="edit-category-title"
+              placeholder="Title..."
+              required
+              class="bg-transparent rounded-xl border border-slate-500 text-slate-400 w-full"
+            />
+          </div>
+          <div>
+            <label for="category-description" class="block mb-1 text-slate-400"
+              >Description</label
+            >
+            <textarea
+              type="text"
+              name="category-description"
+              id="edit-category-description"
+              required
+              class="bg-transparent rounded-xl border border-slate-500 text-slate-400 w-full"
+            ></textarea>
+          </div>
+          <div class="flex items-center justify-between gap-x-4">
+            <button
+              type="button"
+              class="flex-1 border border-slate-400 text-slate-400 rounded-xl py-2"
+              id="cancel-edit-category"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              id="save-edit-category"
+              class="flex-1 bg-slate-500 text-slate-200 rounded-xl py-2"
+            >
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   </body>
 </html>

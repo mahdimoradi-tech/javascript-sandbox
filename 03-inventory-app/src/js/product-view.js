@@ -32,8 +32,14 @@ class ProductView {
     editSelectedProduct.addEventListener("click", (e) =>
       this.updateEditedProduct(e),
     );
-    sortByCategory.addEventListener("change", (e) => this.sortProductsByCategory(e));
-    document.addEventListener('categoryUpdated', () => this.checkIfCategoryAvailable())
+    sortByCategory.addEventListener("change", (e) =>
+      this.sortProductsByCategory(e),
+    );
+    document.addEventListener("categoryUpdated", () =>{
+      this.checkIfCategoryAvailable()
+      this.setApp();
+      this.createProductsList();
+    });
     this.products = [];
   }
 
@@ -64,7 +70,7 @@ class ProductView {
   }
 
   createProductsList() {
-     this.checkIfCategoryAvailable()
+    this.checkIfCategoryAvailable();
 
     if (this.products.length === 0) {
       productsList.innerHTML = `<div class="flex flex-col items-center justify-center py-10 px-4 text-center">
@@ -86,13 +92,15 @@ class ProductView {
         (category) => parseInt(category.id) === parseInt(product.category),
       );
 
+      const categoryTitle = selectedCategory ? selectedCategory.title : "دسته حذف شده";
+
       result += `<div class="flex items-center justify-between mb-2 gap-x-1">
           <span class="text-slate-400 truncate flex-1 cursor-pointer" title="${product.title}">${product.title}</span>
           <div class="flex items-center gap-x-3">
             <span class="text-slate-400">${new Date(product.createdAt).toLocaleDateString("fa-IR")}</span>
             <span
               class="block px-3 text-slate-400 border-slate-400 text-sm rounded-2xl"
-              >${selectedCategory.title}</span
+              >${categoryTitle}</span
             >
             <span
               class="flex items-center justify-center w-7 h-7 rounded-full bg-slate-500 border-2 border-slate-300 text-slate-300"
@@ -246,11 +254,11 @@ class ProductView {
     return false;
   }
 
-  checkIfCategoryAvailable(){
-    if(Storage.getCategories().length === 0) {
-      addNewProductBtn.textContent = "Please create a category first"
-      addNewProductBtn.setAttribute('disabled', true)
-     }else {
+  checkIfCategoryAvailable() {
+    if (Storage.getCategories().length === 0) {
+      addNewProductBtn.textContent = "Please create a category first";
+      addNewProductBtn.setAttribute("disabled", true);
+    } else {
       addNewProductBtn.textContent = "Add New Product";
       addNewProductBtn.removeAttribute("disabled");
     }

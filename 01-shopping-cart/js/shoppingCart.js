@@ -1,6 +1,6 @@
 // cart
 const cartBtn = document.querySelector(".cart-btns");
-const cartTotal = document.querySelector(".cart-badge"); // => badge for counting add carts
+const cartTotal = document.querySelector("#cart-badge-counter"); // => badge for counting add carts
 const cartContent = document.querySelector(".cart-products");
 const clearCart = document.querySelector(".clear-cart-btn");
 const totalPrice = document.querySelector(".total-price");

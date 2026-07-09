@@ -220,6 +220,21 @@ img {
   padding: 0.2rem 0.6rem;
   font-size: var(--text-base);
   font-weight: 700;
+  position: relative;
+}
+
+#cart-badge-counter{
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border: 2px solid var(--color-black);
+  border-radius: 100%;
+  margin: 0;
+  padding: 0rem 0.4rem;
+  font-size: var(--text-base);
+  font-weight: 700;
+  position: absolute;
+  top: 10%;
+  transform: translate(50%,-70%);
 }
 
 @media (min-width: 768px) {
@@ -244,6 +259,11 @@ img {
     font-size: var(--text-sm);
     letter-spacing: 2px;
     width: 76px;
+  }
+
+  #cart-badge-counter{
+    padding: 0.1rem 0.6rem;
+    transform: translate(60%,-70%);
   }
 }
 

@@ -1,6 +1,6 @@
 // cart
 const cartBtn = document.querySelector(".cart-btns");
-const cartTotal = document.querySelector(".cart-badge"); // => badge for counting add carts
+const cartTotal = document.querySelector("#cart-badge-counter"); // => badge for counting add carts
 const cartContent = document.querySelector(".cart-products");
 const clearCart = document.querySelector(".clear-cart-btn");
 const totalPrice = document.querySelector(".total-price");
@@ -22,6 +22,8 @@ const sidebar = document.querySelector(".sidebar");
 const toggleGroups = document.querySelectorAll(".toggle-group");
 // loading toast
 const toast = document.querySelector(".toast");
+// search input
+const searchInput = document.getElementById("search-input");
 
 let carts = [];
 let buttonsDOM = [];
@@ -66,6 +68,10 @@ class UI {
                   <h3 class="product-name">${product.description}</h3>
                   <span class="product-price">$ ${product.price}</span>
                 </div>
+                 <div class="rating">
+                    <span class="rate-count"><i class="fa-solid fa-user"></i> ${product.rating.count}</span>
+                    <span class="rate"><i class="fa-solid fa-star"></i> ${product.rating.rate}</span>
+                  </div>
                 <button class="add-to-cart-btn" data-id=${product.id}>
                   <i class="fa-solid fa-bag-shopping"></i> Add to Cart
                 </button>
@@ -142,6 +148,8 @@ class UI {
     }, 0);
     cartTotal.innerText = itemsTotal;
     totalPrice.innerText = parseFloat(tempTotal.toFixed(2));
+
+    this.checkEmptyCart(carts);
   }
 
   displayCartItem(product) {
@@ -163,9 +171,22 @@ class UI {
               </div>
             </div>
 
+            <div class="cart-product__quantity-manage">
+              <div class="cart-product__btns">
+            <button class="increment" aria-label="Remove from cart" data-id=${product.id}>
+              <i class="fa-solid fa-plus" data-id=${product.id}></i>
+            </button>
             <button class="cart-product__remove" aria-label="Remove from cart" data-id=${product.id}>
               <i class="fa-regular fa-trash-can" data-id=${product.id}></i>
             </button>
+            <button class="decrement" aria-label="Remove from cart" data-id=${product.id}>
+              <i class="fa-solid fa-minus" data-id=${product.id}></i>
+            </button>
+            </div>
+
+            <span class="cart-product__quantity">${product.quantity}</span>
+            </div>
+
           </article>`;
   }
 
@@ -186,7 +207,10 @@ class UI {
 
     // cart functionality
     cartContent.addEventListener("click", (event) => {
-      if (event.target.classList.contains("increment")) {
+      if (
+        event.target.classList.contains("fa-plus") ||
+        event.target.classList.contains("increment")
+      ) {
         const addQuantity = event.target;
         const id = addQuantity.dataset.id;
 
@@ -199,7 +223,10 @@ class UI {
 
         Storage.saveCarts(carts);
 
-        addQuantity.nextElementSibling.innerText = addedItem.quantity;
+        addQuantity
+          .closest(".cart-product__quantity-manage")
+          .querySelector(".cart-product__quantity").innerText =
+          addedItem.quantity;
       } else if (
         event.target.classList.contains("fa-trash-can") ||
         event.target.classList.contains("cart-product__remove")
@@ -211,8 +238,11 @@ class UI {
 
         Storage.saveCarts(carts);
 
-        removeQuantity.parentElement.remove();
-      } else if (event.target.classList.contains("decrement")) {
+        event.target.closest(".cart-product").remove();
+      } else if (
+        event.target.classList.contains("fa-minus") ||
+        event.target.classList.contains("decrement")
+      ) {
         const lowerQuantity = event.target;
         const id = lowerQuantity.dataset.id;
 
@@ -221,14 +251,20 @@ class UI {
         );
 
         if (lowerItem.quantity === 1) {
-          this.removeItem(lowerItem.id);
-          lowerQuantity.parentElement.parentElement.remove();
+          this.removeItem(parseInt(id));
+          event.target.closest(".cart-product").remove();
           return;
         }
         lowerItem.quantity--;
         this.setCartValue(carts);
         Storage.saveCarts(carts);
-        lowerQuantity.previousElementSibling.innerText = lowerItem.quantity;
+        lowerQuantity
+          .closest(".cart-product__quantity-manage")
+          .querySelector(".cart-product__quantity").innerText =
+          lowerItem.quantity;
+
+        if (lowerItem.quantity < 1) {
+        }
       }
     });
   }
@@ -241,7 +277,8 @@ class UI {
       cartContent.removeChild(cartContent.children[0]);
     }
 
-    closeModalFunction();
+    // closeModalFunction();
+    this.checkEmptyCart(carts);
   }
 
   removeItem(id) {
@@ -266,7 +303,9 @@ class UI {
   }
 
   filterCategory() {
-    const checkboxItems = document.querySelectorAll(".dropdown-item input[type='checkbox']");
+    const checkboxItems = document.querySelectorAll(
+      ".dropdown-item input[type='checkbox']",
+    );
 
     let categories = [];
 
@@ -293,6 +332,43 @@ class UI {
         }
       });
     });
+  }
+
+  checkEmptyCart(carts) {
+    const cartFooter = document.querySelector(".cart-modal__footer");
+    const existingEmptyMessage = document.querySelector(".empty-cart-message");
+
+    if (carts.length === 0) {
+      cartFooter.classList.add("hidden");
+
+      if (!existingEmptyMessage) {
+        cartContent.innerHTML = `
+          <div class="empty-cart-message ">
+            <i class="fa-solid fa-cart-arrow-down"></i>
+            <h3>Your Cart is Empty!</h3>
+            <p>Looks like you haven't added anything yet.</p>
+          </div>
+        `;
+      }
+    } else {
+      cartFooter.classList.remove("hidden");
+
+      if (existingEmptyMessage) {
+        existingEmptyMessage.remove();
+      }
+    }
+  }
+
+  searchLogic(e, productsData) {
+    const inputValue = e.target.value.trim().toLowerCase();
+
+    const filteredProducts = productsData.filter((p) =>
+      p.title.toLowerCase().includes(inputValue) || p.description.toLowerCase().includes(inputValue)
+    );
+    
+    this.displayProducts(filteredProducts)
+
+    this.getAddToCartId()
   }
 }
 
@@ -330,10 +406,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   ui.displayLoading(false);
 
+  searchInput.addEventListener("input", (e) => ui.searchLogic(e, productsData));
+
   //display products
   if (productsData.length > 0) {
     ui.displayProducts(productsData);
     ui.displaySidebarCategory(productsData);
+    //setUpApp function for reloading and keep modal closed
+    ui.setUpApp();
     ui.getAddToCartId();
     ui.filterCategory();
     Storage.saveData(productsData);
@@ -341,9 +421,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     productsDom.innerHTML =
       "<h2>Failed to load products. Please try again later.</h2>";
   }
-
-  //setUpApp function for reloading and keep modal closed
-  ui.setUpApp();
 
   //cart logic
   ui.cartLogic();

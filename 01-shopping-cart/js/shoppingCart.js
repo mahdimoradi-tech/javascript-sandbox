@@ -146,6 +146,8 @@ class UI {
     }, 0);
     cartTotal.innerText = itemsTotal;
     totalPrice.innerText = parseFloat(tempTotal.toFixed(2));
+
+    this.checkEmptyCart(carts)
   }
 
   displayCartItem(product) {
@@ -273,7 +275,8 @@ class UI {
       cartContent.removeChild(cartContent.children[0]);
     }
 
-    closeModalFunction();
+    // closeModalFunction();
+    this.checkEmptyCart(carts)
   }
 
   removeItem(id) {
@@ -327,6 +330,31 @@ class UI {
         }
       });
     });
+  }
+
+  checkEmptyCart(carts) {
+    const cartFooter = document.querySelector(".cart-modal__footer");
+    const existingEmptyMessage = document.querySelector(".empty-cart-message");
+
+    if (carts.length === 0) {
+      cartFooter.classList.add("hidden");
+      
+      if (!existingEmptyMessage) {
+        cartContent.innerHTML = `
+          <div class="empty-cart-message flex flex-col items-center justify-center py-12 px-4 text-center">
+            <i class="fa-solid fa-cart-arrow-down text-6xl text-slate-600 mb-4"></i>
+            <h3 class="text-lg font-bold text-slate-300 mb-2">Your Cart is Empty!</h3>
+            <p class="text-sm text-slate-500">Looks like you haven't added anything yet.</p>
+          </div>
+        `;
+      }
+    } else {
+      cartFooter.classList.remove("hidden");
+      
+      if (existingEmptyMessage) {
+        existingEmptyMessage.remove();
+      }
+    }
   }
 }
 

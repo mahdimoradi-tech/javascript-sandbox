@@ -66,6 +66,10 @@ class UI {
                   <h3 class="product-name">${product.description}</h3>
                   <span class="product-price">$ ${product.price}</span>
                 </div>
+                 <div class="rating">
+                    <span class="rate-count"><i class="fa-solid fa-user"></i> ${product.rating.count}</span>
+                    <span class="rate"><i class="fa-solid fa-star"></i> ${product.rating.rate}</span>
+                  </div>
                 <button class="add-to-cart-btn" data-id=${product.id}>
                   <i class="fa-solid fa-bag-shopping"></i> Add to Cart
                 </button>

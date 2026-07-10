@@ -553,6 +553,18 @@ img {
   justify-content: space-between;
 }
 
+.rate-count, .rate{
+  font-size: var(--text-base);
+}
+
+.rate-count .fa-user{
+  color: var(--color-gray-400);
+}
+
+.rate .fa-star{
+  color: #ecc104;
+}
+
 .product-name {
   font-size: var(--text-base);
   font-weight: 500;

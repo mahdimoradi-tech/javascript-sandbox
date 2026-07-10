@@ -361,6 +361,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (productsData.length > 0) {
     ui.displayProducts(productsData);
     ui.displaySidebarCategory(productsData);
+    //setUpApp function for reloading and keep modal closed
+    ui.setUpApp();
     ui.getAddToCartId();
     ui.filterCategory();
     Storage.saveData(productsData);
@@ -368,9 +370,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     productsDom.innerHTML =
       "<h2>Failed to load products. Please try again later.</h2>";
   }
-
-  //setUpApp function for reloading and keep modal closed
-  ui.setUpApp();
 
   //cart logic
   ui.cartLogic();

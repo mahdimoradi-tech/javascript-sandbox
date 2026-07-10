@@ -211,7 +211,7 @@ class UI {
 
         Storage.saveCarts(carts);
 
-        removeQuantity.parentElement.remove();
+        event.target.closest('.cart-product').remove();
       } else if (event.target.classList.contains("decrement")) {
         const lowerQuantity = event.target;
         const id = lowerQuantity.dataset.id;

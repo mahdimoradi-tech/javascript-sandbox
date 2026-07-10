@@ -247,8 +247,8 @@ class UI {
         );
 
         if (lowerItem.quantity === 1) {
-          this.removeItem(lowerItem.id);
-          lowerQuantity.parentElement.parentElement.remove();
+          this.removeItem(parseInt(id));
+          event.target.closest(".cart-product").remove();
           return;
         }
         lowerItem.quantity--;
@@ -258,6 +258,9 @@ class UI {
           .closest(".cart-product__quantity-manage")
           .querySelector(".cart-product__quantity").innerText =
           lowerItem.quantity;
+
+        if (lowerItem.quantity < 1) {
+        }
       }
     });
   }

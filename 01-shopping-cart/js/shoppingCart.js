@@ -22,6 +22,8 @@ const sidebar = document.querySelector(".sidebar");
 const toggleGroups = document.querySelectorAll(".toggle-group");
 // loading toast
 const toast = document.querySelector(".toast");
+// search input
+const searchInput = document.getElementById("search-input");
 
 let carts = [];
 let buttonsDOM = [];
@@ -147,7 +149,7 @@ class UI {
     cartTotal.innerText = itemsTotal;
     totalPrice.innerText = parseFloat(tempTotal.toFixed(2));
 
-    this.checkEmptyCart(carts)
+    this.checkEmptyCart(carts);
   }
 
   displayCartItem(product) {
@@ -276,7 +278,7 @@ class UI {
     }
 
     // closeModalFunction();
-    this.checkEmptyCart(carts)
+    this.checkEmptyCart(carts);
   }
 
   removeItem(id) {
@@ -338,23 +340,35 @@ class UI {
 
     if (carts.length === 0) {
       cartFooter.classList.add("hidden");
-      
+
       if (!existingEmptyMessage) {
         cartContent.innerHTML = `
-          <div class="empty-cart-message flex flex-col items-center justify-center py-12 px-4 text-center">
-            <i class="fa-solid fa-cart-arrow-down text-6xl text-slate-600 mb-4"></i>
-            <h3 class="text-lg font-bold text-slate-300 mb-2">Your Cart is Empty!</h3>
-            <p class="text-sm text-slate-500">Looks like you haven't added anything yet.</p>
+          <div class="empty-cart-message ">
+            <i class="fa-solid fa-cart-arrow-down"></i>
+            <h3>Your Cart is Empty!</h3>
+            <p>Looks like you haven't added anything yet.</p>
           </div>
         `;
       }
     } else {
       cartFooter.classList.remove("hidden");
-      
+
       if (existingEmptyMessage) {
         existingEmptyMessage.remove();
       }
     }
+  }
+
+  searchLogic(e, productsData) {
+    const inputValue = e.target.value.trim().toLowerCase();
+
+    const filteredProducts = productsData.filter((p) =>
+      p.title.toLowerCase().includes(inputValue) || p.description.toLowerCase().includes(inputValue)
+    );
+    
+    this.displayProducts(filteredProducts)
+
+    this.getAddToCartId()
   }
 }
 
@@ -391,6 +405,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const productsData = await products.getProducts();
 
   ui.displayLoading(false);
+
+  searchInput.addEventListener("input", (e) => ui.searchLogic(e, productsData));
 
   //display products
   if (productsData.length > 0) {

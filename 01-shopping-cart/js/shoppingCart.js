@@ -163,9 +163,22 @@ class UI {
               </div>
             </div>
 
+            <div class="cart-product__quantity-manage">
+              <div class="cart-product__btns">
+            <button class="increment" aria-label="Remove from cart" data-id=${product.id}>
+              <i class="fa-solid fa-plus" data-id=${product.id}></i>
+            </button>
             <button class="cart-product__remove" aria-label="Remove from cart" data-id=${product.id}>
               <i class="fa-regular fa-trash-can" data-id=${product.id}></i>
             </button>
+            <button class="decrement" aria-label="Remove from cart" data-id=${product.id}>
+              <i class="fa-solid fa-minus" data-id=${product.id}></i>
+            </button>
+            </div>
+
+            <span class="cart-product__quantity">${product.quantity}</span>
+            </div>
+
           </article>`;
   }
 
@@ -186,7 +199,10 @@ class UI {
 
     // cart functionality
     cartContent.addEventListener("click", (event) => {
-      if (event.target.classList.contains("increment")) {
+      if (
+        event.target.classList.contains("fa-plus") ||
+        event.target.classList.contains("increment")
+      ) {
         const addQuantity = event.target;
         const id = addQuantity.dataset.id;
 
@@ -199,7 +215,10 @@ class UI {
 
         Storage.saveCarts(carts);
 
-        addQuantity.nextElementSibling.innerText = addedItem.quantity;
+        addQuantity
+          .closest(".cart-product__quantity-manage")
+          .querySelector(".cart-product__quantity").innerText =
+          addedItem.quantity;
       } else if (
         event.target.classList.contains("fa-trash-can") ||
         event.target.classList.contains("cart-product__remove")
@@ -211,8 +230,11 @@ class UI {
 
         Storage.saveCarts(carts);
 
-        event.target.closest('.cart-product').remove();
-      } else if (event.target.classList.contains("decrement")) {
+        event.target.closest(".cart-product").remove();
+      } else if (
+        event.target.classList.contains("fa-minus") ||
+        event.target.classList.contains("decrement")
+      ) {
         const lowerQuantity = event.target;
         const id = lowerQuantity.dataset.id;
 
@@ -228,7 +250,10 @@ class UI {
         lowerItem.quantity--;
         this.setCartValue(carts);
         Storage.saveCarts(carts);
-        lowerQuantity.previousElementSibling.innerText = lowerItem.quantity;
+        lowerQuantity
+          .closest(".cart-product__quantity-manage")
+          .querySelector(".cart-product__quantity").innerText =
+          lowerItem.quantity;
       }
     });
   }
@@ -266,7 +291,9 @@ class UI {
   }
 
   filterCategory() {
-    const checkboxItems = document.querySelectorAll(".dropdown-item input[type='checkbox']");
+    const checkboxItems = document.querySelectorAll(
+      ".dropdown-item input[type='checkbox']",
+    );
 
     let categories = [];
 

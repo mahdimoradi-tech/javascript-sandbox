@@ -1,6 +1,7 @@
 import dashboard from "./pages/dashboard.js";
 import products from "./pages/products.js";
 import posts from "./pages/posts.js";
+import notFound from "./pages/notFound.js";
 
 // 1. display contetn based on the url
 function router() {
@@ -29,7 +30,7 @@ function router() {
   let match = potentialMatches.find((item) => item.isMatch);
   if (!match) {
     match = {
-      route: { path: "/not-found", view: () => console.log("not-found page") },
+      route: { path: "/not-found", view: notFound },
       isMatch: true,
     };
   }

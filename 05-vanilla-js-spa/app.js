@@ -23,7 +23,7 @@ function router() {
   const potentialMatches = routes.map((route) => {
     return {
       route: route,
-      isMatch: location.pathname === route.path,
+      isMatch: location.pathname === route.path || (route.path === "/" && location.pathname.endsWith("/index.html"))
     };
   });
 
